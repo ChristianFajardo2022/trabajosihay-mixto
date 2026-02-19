@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-backgroundBody: var(--backgroundBody);
+  --color-background: var(--background);
+  --color-backgroundLigth: var(--backgroundLigth);
+  --color-foreground: var(--foreground);
+  --color-foregroundLigth: var(--foregroundLigth);
+  --color-yellowTH: var(--yellowTH);
+  --color-yellowTHLight: var(--yellowTHLight);
+  --color-blackTH: var(--blackTH);
+  --color-whiteTH: var(--whiteTH);
+  --color-scrollColor: var(--scrollColor);
+  --font-urbanist: var(--urbanist);
+
+  /* Feedback states */
+  --color-confirm: var(--confirm);
+  --color-advertencia: var(--advertencia);
+  --color-cancelado: var(--cancelado);
+  --color-ancla: var(--ancla);
+}
+:root {
+  --backgroundBody: linear-gradient(90deg, #e3e4f6ca 0%, #eeeee8ca 50%);
+  --background: #dfdfdcca;
+  --backgroundLigth: #ffffff;
+  --foreground: #141413;
+  --foregroundLigth: #252520;
+  --yellowTH: #fef051;
+  --yellowTHLight: #ffea00;
+  --blackTH: #0a0a0a;
+  --whiteTH: #f3f3f3;
+  --scrollColor: #bcbcbc;
+
+  /* Feedback states */
+  --advertencia: #9c6514;
+  --confirm: #5ee9b5;
+  --cancelado: #fb2c36;
+  --ancla: #4c9ddf;
+}
+@layer components {
+  .input-dashboard {
+    @apply flex-1 bg-foregroundLigth/5 rounded-lg  p-1 border border-yellowTH/20 hover:border-foregroundLigth/50 focus:border-foreground/30 focus:bg-background/40 transition;
+  }
+  .input-form {
+    @apply text-foreground w-full border border-foreground/70 bg-backgroundLigth/50 p-2 rounded focus:outline-none focus:ring-2 focus:ring-foreground/70 focus:border-transparent;
+  }
+  .input-search {
+    @apply w-full bg-foregroundLigth/4 rounded-full py-1 px-2 border border-foregroundLigth/20 hover:border-foregroundLigth/50 focus:border-foreground/30 focus:bg-background/40 transition;
+  }
+  .label-form {
+    @apply block text-sm font-medium text-gray-300 mb-1;
+  }
+  .error-form {
+    @apply text-cancelado text-sm mt-1;
+  }
+  .btn-primary {
+    @apply bg-yellowTH text-black font-bold py-2 px-4 rounded-md flex items-center justify-center hover:bg-yellowTH/80 transition-colors cursor-pointer;
+  }
+  .btn-secondary {
+    @apply bg-foregroundLigth text-background font-bold py-2 px-4 rounded-md flex items-center justify-center hover:bg-foreground transition-colors cursor-pointer;
+  }
+  .btn-thirdary {
+    @apply text-foregroundLigth/50 py-1.5 px-3 rounded-full border border-foregroundLigth/20 hover:text-foregroundLigth hover:border-foregroundLigth/40 flex items-center justify-center cursor-pointer;
+  }
+  .input-select {
+    @apply px-3 py-1.5 rounded-full border border-foregroundLigth/20 text-foregroundLigth/50 hover:text-foregroundLigth transition-all duration-200 hover:border-foregroundLigth/40 bg-transparent;
+  }
+
+  .btn-delete {
+    @apply bg-cancelado/15 text-cancelado/50 p-1.5 rounded-full border border-cancelado/40 hover:border-cancelado flex items-center justify-center cursor-pointer;
+  }
+  .input-form-error {
+    @apply text-foreground !border-cancelado ring-1 !ring-cancelado focus:!ring-2 focus:!ring-cancelado focus:!border-transparent;
+  }
+  .box-error {
+    @apply !text-cancelado md:!border-cancelado md:ring-1 md:!ring-cancelado;
+  }
+}
+html {
+  @apply sm:text-[1vw] 2xl:text-[16px] scroll-smooth h-dvh w-full;
+}
+body {
+  background: var(--background);
+  @apply text-foreground w-full font-urbanist size-full;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --backgroundBody: linear-gradient(
+      -165deg,
+      #1c1427 10%,
+      #0a060f 40%,
+      #17011f 80%,
+      #050025 100%
+    );
+    --background: #141413;
+    --backgroundLigth: #252520;
+    --foreground: #dfdfdcca;
+    --foregroundLigth: #ffffff;
+    --yellowTH: #e1d444;
+    --scrollColor: #282828;
+
+    --advertencia: #9c6514;
+    --confirm: #5ee9b5;
+    --cancelado: #fb2c36;
+    --ancla: #4c9ddf;
+  }
+}
+.light {
+  --backgroundBody: linear-gradient(90deg, #e3e4f6ca 0%, #eeeee8ca 50%);
+  --background: #dfdfdcca;
+  --backgroundLigth: #ffffff;
+  --foreground: #141413;
+  --foregroundLigth: #252520;
+  --yellowTH: #e1d444;
+  --scrollColor: #bcbcbc;
+
+  --advertencia: #d2840e;
+  --confirm: #0cbb7b;
+  --cancelado: #fb2c36;
+  --ancla: #267dc3;
+}
+
+.dark {
+  --backgroundBody: linear-gradient(
+    -165deg,
+    #150e20 10%,
+    #0a060f 40%,
+    #01191f 100%
+  );
+  --background: #141413;
+  --backgroundLigth: #252520;
+  --foreground: #dfdfdcca;
+  --foregroundLigth: #ffffff;
+  --yellowTH: #fef051;
+  --scrollColor: #282828;
+
+  --advertencia: #9c6514;
+  --confirm: #5ee9b5;
+  --cancelado: #fb2c36;
+  --ancla: #4c9ddf;
+}
+
+.checkbox {
+  opacity: 0;
+  position: absolute;
+}
+
+.checkbox-label {
+  @apply w-12 h-6 rounded-full relative p-1.5 cursor-pointer flex justify-between items-center;
+}
+
+a,
+.hvTr {
+  @apply transition ease-in-out duration-200 relative;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  @apply max-lg:h-[2px];
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-scrollColor;
+}
+.btnGeneriColor {
+  @apply cursor-pointer  bg-[#0a0a0a] hover:bg-[#1c1c1c];
+}
+.btnGeneriColor svg {
+  @apply fill-[#f8e838] group-hover:fill-[#fff7a5];
+}
+
+.customGlass {
+  @apply bg-backgroundLigth/10 backdrop-blur-xl;
+}
+button {
+  @apply cursor-pointer;
+}
+option {
+  @apply bg-backgroundLigth text-foregroundLigth hover:bg-foregroundLigth;
+}
+.skeleton {
+  @apply bg-foregroundLigth/10 rounded-2xl animate-pulse;
+}

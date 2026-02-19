@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+.checkbox-label {
+  @apply w-14 h-6 rounded-full relative p-1.5 cursor-pointer flex justify-between items-center select-none;
+}
+
+.checkbox-label .ball {
+  @apply w-5 h-5 absolute rounded-full transition ease-in-out  duration-200;
+}
+
+.checkbox:checked + .checkbox-label .ball {
+  transform: translateX(24px);
+}
